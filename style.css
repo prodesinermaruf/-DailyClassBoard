@@ -1,0 +1,389 @@
+/* =============================== 🌈 GLOBAL STYLES =============================== */
+:root {
+  --bg-light: #f4f4f7;
+  --text-light: #1e1e1e;
+  --card-light: #ffffff;
+  --accent: #3b82f6;
+
+  --bg-dark: #1a1a1d;
+  --text-dark: #e0e0e0;
+  --card-dark: #2b2b2f;
+
+  --radius: 12px;
+  --transition: 0.3s ease;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* =============================== 🌞 LIGHT & 🌙 DARK MODE =============================== */
+body.light {
+  background: var(--bg-light);
+  color: var(--text-light);
+  background-image: url("lightmode.png");
+  background-size: cover;
+  background-position: center;
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  background-image: url("darkmode.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* =============================== 🔝 HEADER =============================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-light);
+  padding: 10px 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+body.dark header {
+  background: var(--card-dark);
+}
+
+header h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 🔍 Search */
+.search-area {
+  display: flex;
+  align-items: center;
+  background: #dedef5b2;
+  border-radius: var(--radius);
+  padding: 4px 10px;
+}
+
+.search {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 6px;
+  font-size: 15px;
+  width: 180px;
+}
+
+.submit-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icons img {
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.icons img:hover {
+  transform: scale(1.1);
+}
+
+/* 👀 View Button */
+.btn-view {
+  border: none;
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-view:hover {
+  opacity: 0.9;
+}
+
+/* =============================== ⚙️ SETTINGS PANEL =============================== */
+.settings-panel {
+  position: fixed;
+  right: -300px; /* 🔧 পুরোপুরি বাইরে পাঠানো হলো */
+  top: 0;
+  width: 260px;
+  height: 100vh;
+  background: var(--card-light);
+  box-shadow: -3px 0 10px rgba(0,0,0,0.2);
+  padding: 20px;
+  border-radius: 16px 0 0 16px;
+  transition: right var(--transition);
+  z-index: 1100;
+  background-image: url("lightmode.png");
+  background-size: cover;
+  background-position: center;
+}
+
+body.dark .settings-panel {
+  background: var(--card-dark);
+  background-image: url("darkmode.png");
+}
+
+.settings-panel.open {
+  right: 0;
+}
+
+.settings-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1000;
+}
+
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-content h3 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.settings-content button {
+  padding: 8px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.settings-content button:hover {
+  opacity: 0.9;
+}
+
+/* =============================== 📋 NOTICE LIST =============================== */
+.container {
+  padding: 20px;
+}
+
+.notice-list {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.notice-card {
+  background: var(--card-light);
+  border-radius: var(--radius);
+  padding: 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: transform var(--transition);
+  position: relative;
+}
+
+body.dark .notice-card {
+  background: var(--card-dark);
+}
+
+.notice-card:hover {
+  transform: translateY(-4px);
+}
+
+.notice-card h3 {
+  margin: 0 0 6px;
+  color: var(--accent);
+}
+
+.notice-card small {
+  display: block;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+.vote-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.vote-btn {
+  flex: 1;
+  min-width: 70px;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.vote-btn:hover {
+  opacity: 0.9;
+}
+
+/* 🗑️ Delete Button */
+.delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.delete-btn:hover {
+  transform: scale(1.1);
+}
+
+/* =============================== 🪟 MODALS =============================== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1200;
+}
+
+.modal-content {
+  background: var(--card-light);
+  padding: 20px;
+  border-radius: var(--radius);
+  width: 300px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+body.dark .modal-content {
+  background: var(--card-dark);
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 90%;
+  margin: 6px 0;
+  padding: 8px;
+  border-radius: var(--radius);
+  border: 1px solid #ccc;
+}
+
+.modal-content button {
+  background: var(--accent);
+  border: none;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.modal-content button:hover {
+  opacity: 0.9;
+}
+
+.delete-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* =============================== 🦶 FOOTER =============================== */
+footer {
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* =============================== 📱 RESPONSIVE =============================== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-left {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .search-area {
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #searchBox {
+    flex: 1;
+    width: 100%;
+  }
+
+  .submit-icon {
+    width: 30px;
+    height: 30px;
+    margin-left: 6px;
+  }
+
+  .icons {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .icons .btn-view {
+    flex: 1;
+    margin-right: 10px;
+  }
+
+  .icons img#settingsBtn {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* =============================== 🎓 STUDENT VIEW SMALL SCALE =============================== */
+body.student-view {
+  transform: scale(0.95);
+  transform-origin: top center;
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  body.student-view {
+    transform: scale(0.97);
+  }
+}
